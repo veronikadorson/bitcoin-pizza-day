@@ -1,0 +1,1068 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Bitcoin Pizza Day — The $700M Dinner</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Archivo:wght@600;700;800;900&family=Archivo+Black&family=JetBrains+Mono:wght@400;500;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #F5EBD7;
+    --cream-2: #EFE0C2;
+    --tomato: #D63A2E;
+    --tomato-deep: #A82A20;
+    --char: #1A1310;
+    --char-soft: #2A1F1A;
+    --mustard: #F2B544;
+    --basil: #3A7D44;
+    --pepperoni: #B83227;
+    --crust: #E2A35C;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { background: var(--cream); color: var(--char); font-family: 'Inter', sans-serif; -webkit-font-smoothing: antialiased; }
+  body { overflow-x: hidden; }
+  a { color: inherit; }
+
+  /* Tiled paper-noise via SVG */
+  body::before {
+    content: '';
+    position: fixed; inset: 0;
+    pointer-events: none;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/><feColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.05 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+    opacity: 0.6; z-index: 1; mix-blend-mode: multiply;
+  }
+
+  .display { font-family: 'Bagel Fat One', serif; font-weight: 400; letter-spacing: -0.01em; line-height: 0.92; }
+  .heading { font-family: 'Archivo', sans-serif; font-weight: 900; letter-spacing: -0.02em; line-height: 1; text-transform: uppercase; }
+  .mono { font-family: 'JetBrains Mono', monospace; }
+
+  /* ───────── NAV ───────── */
+  nav.top {
+    position: sticky; top: 0; z-index: 50;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 16px 32px;
+    background: var(--cream);
+    border-bottom: 2px solid var(--char);
+  }
+  nav .logo {
+    display: flex; align-items: center; gap: 10px;
+    font-family: 'Bagel Fat One'; font-size: 22px; color: var(--tomato);
+  }
+  nav .logo .dot {
+    width: 32px; height: 32px; border-radius: 50%;
+    background: var(--tomato);
+    border: 2px solid var(--char);
+    position: relative;
+    display: grid; place-items: center;
+  }
+  nav .logo .dot::after {
+    content: '₿'; color: var(--cream); font-family: 'Archivo Black'; font-size: 16px;
+  }
+  nav .links { display: flex; gap: 24px; font-weight: 600; font-size: 14px; }
+  nav .links a { text-decoration: none; padding: 4px 0; border-bottom: 2px solid transparent; transition: 0.2s; }
+  nav .links a:hover { border-bottom-color: var(--tomato); color: var(--tomato); }
+  nav .cta {
+    background: var(--char); color: var(--cream);
+    padding: 10px 18px; border-radius: 999px; font-weight: 700; font-size: 13px;
+    text-decoration: none; border: 2px solid var(--char);
+    transition: 0.2s;
+  }
+  nav .cta:hover { background: var(--tomato); border-color: var(--tomato); }
+
+  /* ───────── MARQUEE ───────── */
+  .marquee {
+    background: var(--char); color: var(--mustard);
+    border-bottom: 2px solid var(--char);
+    overflow: hidden; padding: 12px 0;
+    font-family: 'Archivo Black'; text-transform: uppercase; font-size: 18px;
+    letter-spacing: 0.02em;
+  }
+  .marquee-track { display: flex; gap: 48px; animation: scroll 40s linear infinite; white-space: nowrap; }
+  .marquee span { display: inline-flex; align-items: center; gap: 48px; }
+  .marquee .star { color: var(--tomato); font-size: 22px; }
+  @keyframes scroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+  /* ───────── HERO ───────── */
+  .hero {
+    position: relative; padding: 80px 32px 120px;
+    text-align: center;
+    overflow: hidden;
+    z-index: 2;
+  }
+  .hero .eyebrow {
+    display: inline-flex; align-items: center; gap: 10px;
+    background: var(--cream-2);
+    border: 2px solid var(--char);
+    padding: 8px 18px; border-radius: 999px;
+    font-weight: 700; font-size: 13px;
+    text-transform: uppercase; letter-spacing: 0.08em;
+    margin-bottom: 32px;
+  }
+  .hero .eyebrow .pulse {
+    width: 10px; height: 10px; border-radius: 50%;
+    background: var(--tomato);
+    animation: pulse 1.4s ease-in-out infinite;
+  }
+  @keyframes pulse { 0%,100%{transform:scale(1);opacity:1;} 50%{transform:scale(1.4);opacity:.5;} }
+
+  .hero h1 {
+    font-size: clamp(48px, 9vw, 144px);
+    color: var(--char);
+    margin: 0 auto;
+    max-width: 13ch;
+  }
+  .hero h1 .red { color: var(--tomato); }
+  .hero h1 .underline { position: relative; display: inline-block; }
+  .hero h1 .underline svg {
+    position: absolute; left: 0; bottom: -8px; width: 100%; height: 18px;
+  }
+
+  .hero .sub {
+    margin: 32px auto 0; max-width: 640px;
+    font-size: 19px; line-height: 1.5; color: var(--char-soft);
+    font-weight: 500;
+  }
+
+  /* Live counter card */
+  .counter-card {
+    margin: 56px auto 0;
+    max-width: 720px;
+    background: var(--char); color: var(--cream);
+    border-radius: 28px;
+    padding: 32px 40px;
+    border: 3px solid var(--char);
+    position: relative;
+    box-shadow: 8px 8px 0 var(--tomato);
+  }
+  .counter-card .label {
+    font-size: 12px; font-weight: 700; text-transform: uppercase;
+    letter-spacing: 0.2em; color: var(--mustard);
+    display: flex; align-items: center; justify-content: center; gap: 8px;
+  }
+  .counter-card .label .live-dot {
+    width: 8px; height: 8px; border-radius: 50%;
+    background: #4ade80;
+    box-shadow: 0 0 0 0 rgba(74,222,128,0.7);
+    animation: livedot 2s infinite;
+  }
+  @keyframes livedot { 0%{box-shadow:0 0 0 0 rgba(74,222,128,0.7);} 100%{box-shadow:0 0 0 14px rgba(74,222,128,0);} }
+  .counter-card .price {
+    font-family: 'Bagel Fat One';
+    font-size: clamp(48px, 8vw, 88px);
+    color: var(--mustard);
+    margin: 12px 0 4px;
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+  }
+  .counter-card .meta {
+    display: flex; justify-content: space-around; margin-top: 24px;
+    padding-top: 20px; border-top: 1px dashed rgba(245,235,215,0.3);
+    font-family: 'JetBrains Mono'; font-size: 13px;
+  }
+  .counter-card .meta div span { display: block; color: var(--mustard); font-weight: 700; font-size: 11px; text-transform: uppercase; margin-bottom: 4px; letter-spacing: 0.1em; }
+  .counter-card .meta div b { font-weight: 500; font-size: 16px; }
+
+  .hero .pizza-cost {
+    margin-top: 24px; font-family: 'JetBrains Mono'; font-size: 14px; color: var(--char-soft);
+  }
+  .hero .pizza-cost b { color: var(--tomato); font-weight: 700; }
+
+  /* Floating decor */
+  .float {
+    position: absolute; pointer-events: none;
+    animation: float 6s ease-in-out infinite;
+  }
+  @keyframes float { 0%,100%{transform:translateY(0) rotate(var(--r,0deg));} 50%{transform:translateY(-12px) rotate(var(--r,0deg));} }
+  .pepperoni-decor {
+    width: 64px; height: 64px; border-radius: 50%;
+    background: var(--pepperoni);
+    border: 3px solid var(--char);
+    position: relative;
+  }
+  .pepperoni-decor::before, .pepperoni-decor::after {
+    content: ''; position: absolute; border-radius: 50%; background: #8B1F18;
+  }
+  .pepperoni-decor::before { width: 12px; height: 12px; top: 14px; left: 16px; box-shadow: 24px 4px 0 #8B1F18, 6px 28px 0 #8B1F18; }
+  .pepperoni-decor::after { width: 10px; height: 10px; top: 36px; right: 12px; box-shadow: -8px -8px 0 #8B1F18; }
+
+  .coin-decor {
+    width: 72px; height: 72px; border-radius: 50%;
+    background: var(--mustard);
+    border: 3px solid var(--char);
+    display: grid; place-items: center;
+    font-family: 'Archivo Black'; font-size: 38px; color: var(--char);
+    box-shadow: inset -4px -4px 0 rgba(0,0,0,0.15);
+  }
+
+  .star-decor {
+    width: 56px; height: 56px;
+    color: var(--tomato);
+  }
+
+  /* ───────── SECTION CHROME ───────── */
+  section { position: relative; z-index: 2; padding: 100px 32px; }
+  .container { max-width: 1200px; margin: 0 auto; }
+  .section-eyebrow {
+    display: inline-block; padding: 6px 16px; border: 2px solid var(--char);
+    border-radius: 999px; font-weight: 800; font-size: 12px;
+    text-transform: uppercase; letter-spacing: 0.15em;
+    background: var(--cream-2);
+    margin-bottom: 20px;
+  }
+  .section-title {
+    font-size: clamp(40px, 6vw, 84px);
+    max-width: 18ch;
+    margin-bottom: 16px;
+  }
+  .section-lead { font-size: 18px; max-width: 60ch; color: var(--char-soft); line-height: 1.5; font-weight: 500; }
+
+  /* ───────── TIMELINE ───────── */
+  .timeline-section { background: var(--char); color: var(--cream); border-radius: 48px 48px 0 0; }
+  .timeline-section .section-eyebrow { background: var(--char-soft); color: var(--mustard); border-color: var(--mustard); }
+  .timeline-section .section-title { color: var(--cream); }
+  .timeline-section .section-lead { color: rgba(245,235,215,0.7); }
+  .timeline-section .section-title .yum { color: var(--mustard); }
+
+  .timeline {
+    margin-top: 64px;
+    position: relative;
+    display: grid; gap: 24px;
+  }
+  .timeline::before {
+    content: ''; position: absolute;
+    left: 36px; top: 24px; bottom: 24px;
+    width: 0; border-left: 3px dashed var(--mustard);
+  }
+  .t-item {
+    display: grid;
+    grid-template-columns: 80px 1fr;
+    gap: 24px;
+    align-items: start;
+  }
+  .t-dot {
+    width: 72px; height: 72px; border-radius: 50%;
+    background: var(--tomato); color: var(--cream);
+    display: grid; place-items: center;
+    font-family: 'Bagel Fat One'; font-size: 22px;
+    border: 3px solid var(--mustard);
+    z-index: 2; position: relative;
+    line-height: 1;
+    text-align: center;
+  }
+  .t-dot small { font-size: 11px; display: block; margin-top: 2px; opacity: 0.85; font-family: 'Archivo Black'; }
+  .t-card {
+    background: var(--char-soft);
+    border: 2px solid rgba(245,235,215,0.15);
+    border-radius: 20px;
+    padding: 24px 28px;
+  }
+  .t-card .when {
+    font-family: 'JetBrains Mono'; font-size: 12px; color: var(--mustard);
+    text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 8px;
+  }
+  .t-card h3 { font-family: 'Archivo Black'; font-size: 24px; margin-bottom: 12px; line-height: 1.1; }
+  .t-card p { font-size: 16px; line-height: 1.55; color: rgba(245,235,215,0.85); }
+  .t-card .quote {
+    margin-top: 14px; padding: 14px 18px;
+    border-left: 3px solid var(--mustard);
+    background: rgba(242,181,68,0.08);
+    font-family: 'JetBrains Mono'; font-size: 13px; line-height: 1.5;
+    border-radius: 0 8px 8px 0;
+  }
+
+  /* People cards inline */
+  .people {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 20px;
+    margin-top: 64px;
+  }
+  .person {
+    background: var(--cream); color: var(--char);
+    border-radius: 24px; padding: 28px;
+    border: 3px solid var(--cream);
+    position: relative;
+  }
+  .person .role {
+    font-family: 'JetBrains Mono'; font-size: 11px; text-transform: uppercase; letter-spacing: 0.15em;
+    color: var(--tomato); font-weight: 700; margin-bottom: 8px;
+  }
+  .person h4 { font-family: 'Bagel Fat One'; font-size: 32px; line-height: 1; color: var(--char); margin-bottom: 4px; }
+  .person .alias { font-family: 'JetBrains Mono'; font-size: 13px; color: var(--char-soft); margin-bottom: 14px; }
+  .person p { font-size: 15px; line-height: 1.5; }
+  .person .badge {
+    position: absolute; top: -14px; right: 20px;
+    background: var(--mustard); color: var(--char);
+    font-family: 'Archivo Black'; font-size: 11px; text-transform: uppercase; letter-spacing: 0.1em;
+    padding: 6px 12px; border-radius: 999px;
+    border: 2px solid var(--char);
+    transform: rotate(4deg);
+  }
+
+  /* ───────── WHY IT MATTERED ───────── */
+  .why { padding: 120px 32px; background: var(--cream); }
+  .why-grid {
+    display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 48px; align-items: center;
+  }
+  .why-grid .quote-block {
+    background: var(--tomato); color: var(--cream);
+    border-radius: 32px;
+    padding: 40px;
+    border: 3px solid var(--char);
+    box-shadow: 8px 8px 0 var(--char);
+    transform: rotate(-1.5deg);
+    position: relative;
+  }
+  .why-grid .quote-block::before {
+    content: '"'; position: absolute; top: -28px; left: 24px;
+    font-family: 'Bagel Fat One'; font-size: 120px; color: var(--mustard);
+    line-height: 1;
+  }
+  .why-grid .quote-block p {
+    font-family: 'Archivo Black'; font-size: 24px; line-height: 1.25;
+    margin-bottom: 16px;
+  }
+  .why-grid .quote-block .attrib {
+    font-family: 'JetBrains Mono'; font-size: 13px; opacity: 0.85;
+  }
+  .why-grid .copy h2 { margin-bottom: 24px; }
+  .why-grid .copy p { font-size: 18px; line-height: 1.6; color: var(--char-soft); margin-bottom: 16px; }
+  .why-grid .copy p strong { color: var(--char); background: var(--mustard); padding: 0 4px; }
+
+  .stats {
+    margin-top: 80px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px;
+  }
+  .stat {
+    background: var(--cream-2);
+    border: 2px dashed var(--char);
+    border-radius: 20px;
+    padding: 28px;
+    text-align: left;
+  }
+  .stat .big {
+    font-family: 'Bagel Fat One'; font-size: 56px; line-height: 1; color: var(--tomato);
+    margin-bottom: 8px;
+  }
+  .stat .lbl { font-weight: 700; font-size: 14px; text-transform: uppercase; letter-spacing: 0.05em; }
+  .stat .desc { margin-top: 8px; font-size: 14px; color: var(--char-soft); line-height: 1.5; }
+
+  /* ───────── PRICE TOGGLE ───────── */
+  .toggle-section { background: var(--mustard); padding: 120px 32px; border-top: 3px solid var(--char); border-bottom: 3px solid var(--char); }
+  .toggle-section .section-eyebrow { background: var(--char); color: var(--mustard); border-color: var(--char); }
+
+  .toggle-card {
+    margin-top: 56px;
+    background: var(--cream);
+    border: 3px solid var(--char);
+    border-radius: 32px;
+    padding: 40px;
+    box-shadow: 10px 10px 0 var(--char);
+  }
+  .year-display {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 32px; align-items: end;
+    padding-bottom: 32px; border-bottom: 2px dashed var(--char);
+  }
+  .year-display .y-label { font-family: 'JetBrains Mono'; font-size: 13px; text-transform: uppercase; letter-spacing: 0.15em; color: var(--char-soft); margin-bottom: 8px; font-weight: 700; }
+  .year-display .y-year { font-family: 'Bagel Fat One'; font-size: 96px; line-height: 0.9; color: var(--char); }
+  .year-display .y-price { font-family: 'Bagel Fat One'; font-size: 72px; line-height: 0.9; color: var(--tomato); text-align: right; font-variant-numeric: tabular-nums; }
+  .year-display .y-btc { font-family: 'JetBrains Mono'; font-size: 14px; color: var(--char-soft); text-align: right; margin-top: 8px; }
+
+  .narration {
+    margin-top: 24px; padding: 20px 24px;
+    background: var(--cream-2); border-radius: 16px;
+    font-size: 16px; line-height: 1.5;
+    border-left: 4px solid var(--tomato);
+  }
+  .narration b { color: var(--tomato); }
+
+  .slider-wrap { margin-top: 32px; }
+  .slider-track {
+    position: relative; height: 8px; border-radius: 999px;
+    background: var(--cream-2);
+    border: 2px solid var(--char);
+    margin: 32px 12px;
+  }
+  .slider-fill {
+    position: absolute; left: 0; top: 0; bottom: 0;
+    background: var(--tomato);
+    border-radius: 999px 0 0 999px;
+    transition: width 0.3s ease;
+  }
+  input[type=range].year-slider {
+    position: absolute; left: -2px; right: -2px; top: -14px;
+    width: calc(100% + 4px); height: 36px;
+    -webkit-appearance: none; appearance: none;
+    background: transparent;
+    margin: 0; padding: 0;
+    cursor: pointer;
+  }
+  input[type=range].year-slider::-webkit-slider-thumb {
+    -webkit-appearance: none; appearance: none;
+    width: 36px; height: 36px;
+    border-radius: 50%;
+    background: var(--char);
+    border: 3px solid var(--mustard);
+    cursor: grab;
+    box-shadow: 0 4px 0 rgba(0,0,0,0.2);
+  }
+  input[type=range].year-slider::-moz-range-thumb {
+    width: 36px; height: 36px; border-radius: 50%;
+    background: var(--char); border: 3px solid var(--mustard); cursor: grab;
+  }
+  .year-ticks {
+    display: flex; justify-content: space-between;
+    margin: 16px 0 0;
+    font-family: 'JetBrains Mono'; font-size: 11px; color: var(--char-soft);
+    font-weight: 700;
+  }
+  .year-ticks span { cursor: pointer; padding: 4px; transition: 0.2s; }
+  .year-ticks span:hover { color: var(--tomato); transform: translateY(-2px); }
+  .year-ticks span.active { color: var(--tomato); }
+
+  /* ───────── RESOURCE HUB ───────── */
+  .hub { padding: 120px 32px; background: var(--cream); }
+  .hub-grid {
+    margin-top: 56px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+  }
+  .hub-card {
+    background: var(--cream-2);
+    border: 3px solid var(--char);
+    border-radius: 24px;
+    padding: 28px;
+    display: flex; flex-direction: column;
+    text-decoration: none;
+    color: var(--char);
+    transition: 0.2s;
+    position: relative;
+    overflow: hidden;
+    min-height: 280px;
+  }
+  .hub-card:hover {
+    transform: translate(-4px, -4px);
+    box-shadow: 8px 8px 0 var(--char);
+    background: var(--cream);
+  }
+  .hub-card .icon-box {
+    width: 56px; height: 56px;
+    background: var(--char); color: var(--mustard);
+    border-radius: 16px;
+    display: grid; place-items: center;
+    margin-bottom: 24px;
+    font-family: 'Archivo Black'; font-size: 24px;
+  }
+  .hub-card .kind {
+    font-family: 'JetBrains Mono'; font-size: 11px; text-transform: uppercase; letter-spacing: 0.15em;
+    color: var(--tomato); font-weight: 700; margin-bottom: 8px;
+  }
+  .hub-card h3 {
+    font-family: 'Archivo Black'; font-size: 22px; line-height: 1.1;
+    margin-bottom: 10px; text-transform: uppercase;
+  }
+  .hub-card p { font-size: 14px; line-height: 1.5; color: var(--char-soft); flex: 1; }
+  .hub-card .arrow {
+    margin-top: 20px;
+    font-family: 'JetBrains Mono'; font-size: 13px; font-weight: 700;
+    display: flex; align-items: center; gap: 8px;
+    color: var(--tomato);
+  }
+  .hub-card .arrow .arrow-tip { transition: transform 0.2s; }
+  .hub-card:hover .arrow-tip { transform: translateX(6px); }
+
+  /* ───────── FOOTER ───────── */
+  footer {
+    background: var(--char); color: var(--cream);
+    padding: 80px 32px 32px;
+    border-radius: 48px 48px 0 0;
+    margin-top: -1px;
+    position: relative;
+    z-index: 2;
+  }
+  footer .f-grid {
+    max-width: 1200px; margin: 0 auto;
+    display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 48px;
+    padding-bottom: 56px; border-bottom: 1px dashed rgba(245,235,215,0.2);
+  }
+  footer h2 { font-size: clamp(40px, 6vw, 72px); color: var(--mustard); }
+  footer h2 .acc { color: var(--tomato); }
+  footer .col h5 { font-family: 'Archivo Black'; font-size: 12px; text-transform: uppercase; letter-spacing: 0.2em; color: var(--mustard); margin-bottom: 16px; }
+  footer .col a { display: block; color: rgba(245,235,215,0.8); text-decoration: none; padding: 4px 0; font-size: 14px; }
+  footer .col a:hover { color: var(--mustard); }
+  footer .bottom { max-width: 1200px; margin: 32px auto 0; display: flex; justify-content: space-between; font-family: 'JetBrains Mono'; font-size: 12px; color: rgba(245,235,215,0.5); }
+
+  /* ───────── GALLERY ───────── */
+  .gallery { padding: 120px 32px; background: var(--char); color: var(--cream); }
+  .gallery .section-eyebrow { background: var(--char-soft); color: var(--mustard); border-color: var(--mustard); }
+  .gallery .section-title { color: var(--cream); }
+  .gallery .section-lead { color: rgba(245,235,215,0.7); }
+  .gallery-grid {
+    margin-top: 56px;
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    grid-auto-rows: 180px;
+    gap: 16px;
+  }
+  .g-a { grid-column: span 6; grid-row: span 2; }
+  .g-b { grid-column: span 3; grid-row: span 2; }
+  .g-c { grid-column: span 3; grid-row: span 2; }
+  .g-d { grid-column: span 4; grid-row: span 2; }
+  .g-e { grid-column: span 4; grid-row: span 2; }
+  .g-f { grid-column: span 4; grid-row: span 2; }
+  .g-item {
+    position: relative; overflow: hidden;
+    border-radius: 18px;
+    background: var(--char-soft);
+    border: 3px solid var(--cream);
+    transition: 0.3s;
+  }
+  .g-item:hover { transform: translateY(-4px) rotate(-1deg); border-color: var(--mustard); }
+  .g-item img { width: 100%; height: 100%; object-fit: cover; display: block; transition: 0.4s; }
+  .g-item:hover img { transform: scale(1.05); }
+  a.g-item { text-decoration: none; color: inherit; display: block; }
+
+  /* Polaroid placeholder art */
+  .poly-art {
+    position: absolute; inset: 0;
+    background: linear-gradient(135deg, #2a1f1a 0%, #1a1310 100%);
+    display: grid; place-items: center;
+    overflow: hidden;
+  }
+  .poly-art::before {
+    content: '';
+    position: absolute; inset: 0;
+    background-image:
+      radial-gradient(circle at 30% 40%, rgba(242,181,68,0.15) 0%, transparent 40%),
+      radial-gradient(circle at 70% 60%, rgba(214,58,46,0.18) 0%, transparent 50%);
+  }
+  .poly-art::after {
+    content: ''; position: absolute; inset: 0;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='g'><feTurbulence baseFrequency='0.85' numOctaves='3'/><feColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.18 0'/></filter><rect width='100%25' height='100%25' filter='url(%23g)'/></svg>");
+    mix-blend-mode: overlay;
+  }
+  .poly-num {
+    position: relative; z-index: 2;
+    font-family: 'Bagel Fat One'; font-size: 96px;
+    color: rgba(242,181,68,0.85);
+    text-shadow: 4px 4px 0 rgba(214,58,46,0.5);
+  }
+  .poly-art[data-style="overhead"] { background: radial-gradient(circle at center, #c75a3e 0%, #8b3520 60%, #2a1f1a 100%); }
+  .poly-art[data-style="overhead"] .poly-num { color: rgba(245,235,215,0.9); }
+  .poly-art[data-style="box"] { background: linear-gradient(180deg, #d63a2e 0%, #a82a20 100%); }
+  .poly-art[data-style="box2"] { background: linear-gradient(180deg, #f2b544 0%, #c79232 100%); }
+  .poly-art[data-style="box2"] .poly-num { color: rgba(26,19,16,0.7); text-shadow: 3px 3px 0 rgba(214,58,46,0.6); }
+  .poly-art[data-style="slice"] { background: radial-gradient(ellipse at 30% 40%, #e2a35c 0%, #8b3520 80%); }
+  .poly-art[data-style="kid"] { background: linear-gradient(135deg, #3a7d44 0%, #1a1310 100%); }
+  .poly-art[data-style="leftover"] { background: linear-gradient(135deg, #6b3520 0%, #2a1f1a 100%); }
+
+  .g-item.polaroid:hover .poly-art { filter: brightness(1.15) saturate(1.2); }
+  .g-item .cap {
+    position: absolute; left: 12px; bottom: 12px;
+    background: var(--char); color: var(--cream);
+    font-family: 'JetBrains Mono'; font-size: 11px; font-weight: 700;
+    padding: 6px 10px; border-radius: 999px;
+    text-transform: uppercase; letter-spacing: 0.1em;
+    border: 1px solid var(--mustard);
+  }
+  .g-tape {
+    position: absolute; top: -10px; left: 50%; transform: translateX(-50%) rotate(-3deg);
+    width: 80px; height: 22px;
+    background: rgba(242,181,68,0.6);
+    border-left: 1px dashed rgba(0,0,0,0.2); border-right: 1px dashed rgba(0,0,0,0.2);
+    pointer-events: none;
+  }
+  .g-a { grid-column: span 6; grid-row: span 2; }
+  .g-b { grid-column: span 3; grid-row: span 2; }
+  .g-c { grid-column: span 3; grid-row: span 2; }
+  .g-d { grid-column: span 4; grid-row: span 2; }
+  .g-e { grid-column: span 4; grid-row: span 2; }
+  .g-f { grid-column: span 4; grid-row: span 2; }
+  .gallery .credit {
+    margin-top: 32px; text-align: center;
+    font-family: 'JetBrains Mono'; font-size: 12px; color: rgba(245,235,215,0.55);
+  }
+  .gallery .credit a { color: var(--mustard); text-decoration: none; border-bottom: 1px dashed currentColor; }
+
+  /* responsive */
+  @media (max-width: 900px) {
+    nav .links { display: none; }
+    .why-grid { grid-template-columns: 1fr; }
+    .stats { grid-template-columns: 1fr; }
+    .hub-grid { grid-template-columns: 1fr; }
+    .gallery-grid { grid-template-columns: 1fr; grid-auto-rows: 240px; }
+    .g-a, .g-b, .g-c, .g-d, .g-e, .g-f { grid-column: span 1; grid-row: span 1; }
+    .people { grid-template-columns: 1fr; }
+    .year-display { grid-template-columns: 1fr; gap: 16px; }
+    .year-display .y-price, .year-display .y-btc { text-align: left; }
+    .year-display .y-year { font-size: 64px; }
+    .year-display .y-price { font-size: 56px; }
+    footer .f-grid { grid-template-columns: 1fr; }
+    .counter-card .meta { flex-direction: column; gap: 16px; }
+    .counter-card { padding: 24px; }
+    .t-item { grid-template-columns: 56px 1fr; gap: 16px; }
+    .t-dot { width: 56px; height: 56px; font-size: 16px; }
+    .t-dot small { font-size: 9px; }
+    .timeline::before { left: 28px; }
+  }
+</style>
+</head>
+<body>
+
+<nav class="top">
+  <div class="logo">
+    <div class="dot"></div>
+    Pizza Day
+  </div>
+  <div class="links">
+    <a href="#story">The Lore</a>
+    <a href="#why">Why It Matters</a>
+    <a href="#timewarp">Time Warp</a>
+    <a href="#gallery">Photos</a>
+    <a href="#hub">Resources</a>
+  </div>
+  <a class="cta" href="#hub">Get the Receipts ↗</a>
+</nav>
+
+<div class="marquee">
+  <div class="marquee-track">
+    <span>
+      May 22 · Bitcoin Pizza Day <span class="star">✦</span>
+      Two pizzas, ten thousand coins <span class="star">✦</span>
+      The most expensive dinner in history <span class="star">✦</span>
+      Hold the anchovies, please <span class="star">✦</span>
+      May 22 · Bitcoin Pizza Day <span class="star">✦</span>
+      Two pizzas, ten thousand coins <span class="star">✦</span>
+      The most expensive dinner in history <span class="star">✦</span>
+      Hold the anchovies, please <span class="star">✦</span>
+    </span>
+  </div>
+</div>
+
+<!-- ───────── HERO ───────── -->
+<section class="hero" id="top">
+  <!-- decor -->
+  <div class="float pepperoni-decor" style="top: 90px; left: 6%; --r: -12deg;"></div>
+  <div class="float coin-decor" style="top: 180px; right: 8%; --r: 14deg; animation-delay: -2s;">₿</div>
+  <div class="float pepperoni-decor" style="bottom: 200px; right: 12%; --r: 22deg; width:48px; height:48px; animation-delay: -3s;"></div>
+  <div class="float coin-decor" style="bottom: 80px; left: 10%; --r: -8deg; width: 56px; height: 56px; font-size:28px; animation-delay: -1s;">₿</div>
+  <svg class="float star-decor" style="top: 320px; left: 4%; --r: 10deg; animation-delay: -4s;" viewBox="0 0 24 24" fill="currentColor"><path d="M12 1l2.5 7.5H22l-6 4.5 2.5 7.5L12 16l-6.5 4.5L8 13 2 8.5h7.5L12 1z"/></svg>
+  <svg class="float star-decor" style="bottom: 240px; left: 50%; --r: -16deg; width:36px; height:36px; color: var(--mustard); animation-delay: -2.5s;" viewBox="0 0 24 24" fill="currentColor"><path d="M12 1l2.5 7.5H22l-6 4.5 2.5 7.5L12 16l-6.5 4.5L8 13 2 8.5h7.5L12 1z"/></svg>
+
+  <div class="eyebrow">
+    <span class="pulse"></span>
+    May 22 · Celebrating 16 Years
+  </div>
+
+  <h1 class="display">
+    The <span class="red">$700&thinsp;Million</span><br>
+    Dinner <span class="underline">Order
+      <svg viewBox="0 0 280 18" preserveAspectRatio="none"><path d="M2 12 Q 70 2, 140 8 T 278 6" stroke="#F2B544" stroke-width="6" fill="none" stroke-linecap="round"/></svg>
+    </span>
+  </h1>
+
+  <p class="sub">
+    On May 22, 2010, a guy named Laszlo paid 10,000 Bitcoin for two large pizzas. Today, those pizzas could buy a small island. <b style="color:var(--char)">This is the story of the most expensive dinner ever eaten</b> — and why crypto people throw a party every year to celebrate it.
+  </p>
+
+  <!-- live counter -->
+  <div class="counter-card">
+    <div class="label"><span class="live-dot"></span> What 10,000 BTC Is Worth Right Now</div>
+    <div class="price" id="livePrice">$—</div>
+    <div class="meta">
+      <div><span>1 BTC</span><b id="btcPrice">$—</b></div>
+      <div><span>vs. Original Cost</span><b id="multiplier">—×</b></div>
+      <div><span>Per Pizza Slice</span><b id="perSlice">$—</b></div>
+    </div>
+  </div>
+  <div class="pizza-cost">
+    <b>fun fact:</b> at today's price, every single bite of those pizzas was worth more than a brand new car.
+  </div>
+</section>
+
+<!-- ───────── TIMELINE / LORE ───────── -->
+<section class="timeline-section" id="story">
+  <div class="container">
+    <span class="section-eyebrow">The Lore · A 4-Day Saga</span>
+    <h2 class="section-title heading">How two pizzas <span class="yum">made history</span><br />in 96 hours.</h2>
+    <p class="section-lead">It started as a forum post from a bored programmer in Florida. It ended with two Papa John's pizzas, a satisfied stomach, and a financial moment that would echo for decades.</p>
+
+    <div class="timeline">
+      <div class="t-item">
+        <div class="t-dot">May<small>18</small></div>
+        <div class="t-card">
+          <div class="when">Tue, May 18, 2010 · 7:35 PM</div>
+          <h3>The Post Heard 'Round the Internet</h3>
+          <p>Laszlo Hanyecz logs into Bitcointalk, a tiny forum for crypto nerds, and offers 10,000 BTC to anyone who delivers two large pizzas to his house in Jacksonville, Florida. He doesn't care about toppings — "just normal stuff" — and notes he likes leftovers.</p>
+          <div class="quote">"I'll pay 10,000 bitcoins for a couple of pizzas... like maybe 2 large ones so I have some left over for the next day."</div>
+        </div>
+      </div>
+
+      <div class="t-item">
+        <div class="t-dot">May<small>19-21</small></div>
+        <div class="t-card">
+          <div class="when">Wed-Fri · The Quiet Days</div>
+          <h3>The Internet Shrugs</h3>
+          <p>For three days, basically nothing happens. People reply "lol that's a lot of bitcoin" but nobody actually wants to call Papa John's for some random dude. Bitcoin is trading at roughly $0.0041 per coin. Most people on the forum think this whole "internet money" thing is a fun science experiment that will probably die soon.</p>
+        </div>
+      </div>
+
+      <div class="t-item">
+        <div class="t-dot">May<small>22</small></div>
+        <div class="t-card">
+          <div class="when">Sat, May 22, 2010 · 7:17 PM</div>
+          <h3>Jercos Saves The Day 🍕</h3>
+          <p>A 19-year-old British student named Jeremy Sturdivant (forum handle: <b>Jercos</b>) finally bites. He buys two large pizzas from Papa John's with his credit card — total bill about $25 — has them delivered to Laszlo, and pockets the 10,000 BTC. Laszlo even posts photos of his kids eating the pizzas. The deal is done.</p>
+          <div class="quote">Laszlo to forum: "I just want to report that I successfully traded 10,000 bitcoins for pizza. Pictures: imgur..."</div>
+        </div>
+      </div>
+
+      <div class="t-item">
+        <div class="t-dot">2010<small>—now</small></div>
+        <div class="t-card">
+          <div class="when">The Aftermath</div>
+          <h3>Nobody Knew What They'd Just Done</h3>
+          <p>This was the first documented commercial transaction using Bitcoin. Before this moment, BTC had been traded for dollars on tiny exchanges, but never used to <b>buy a real-world thing</b>. The price ticker started ticking. The rest, as they say, is a very expensive lunch.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- The People -->
+    <div class="people">
+      <div class="person">
+        <div class="badge">The buyer</div>
+        <div class="role">Programmer · Florida</div>
+        <h4>Laszlo Hanyecz</h4>
+        <div class="alias">Forum handle · "Laszlo"</div>
+        <p>An early Bitcoin contributor who wrote the first GPU mining code. He was reportedly mining thousands of BTC a day on his home computer. He just wanted pizza. He has zero regrets, and has said so in many interviews. Legend.</p>
+      </div>
+      <div class="person">
+        <div class="badge" style="background: var(--basil); color: var(--cream); border-color: var(--cream); transform: rotate(-3deg);">The hero</div>
+        <div class="role">Student · United Kingdom</div>
+        <h4>Jeremy Sturdivant</h4>
+        <div class="alias">Forum handle · "Jercos"</div>
+        <p>A 19-year-old who saw a chance to earn some weird internet points and took it. He spent the BTC pretty quickly on travel and online stuff. He's said he doesn't regret it either — it funded a fun summer.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ───────── WHY IT MATTERED ───────── -->
+<section class="why" id="why">
+  <div class="container">
+    <span class="section-eyebrow">The 'Why'</span>
+    <h2 class="section-title heading">It wasn't a fail. It was the <span style="color: var(--tomato);">starting gun.</span></h2>
+
+    <div class="why-grid" style="margin-top: 48px;">
+      <div class="copy">
+        <p>Everyone loves to dunk on Laszlo. "Oh man, imagine spending $700 million on pizza." But here's the thing nobody mentions:</p>
+        <p><strong>Before May 22, 2010, Bitcoin had no real-world price.</strong> It was just a number on a screen that crypto nerds traded around for fun. You couldn't buy anything with it. It wasn't "money" in any practical sense.</p>
+        <p>This transaction was the moment Bitcoin became <strong>actual currency.</strong> Two large pizzas for 10,000 BTC set the very first peg between the digital thing and the physical world. It said: this is worth something real. You can spend it.</p>
+        <p>Without this dinner, there's no exchange rate. No Coinbase. No ETFs. No memes. Laszlo wasn't the punchline — he was patient zero of an entire economy.</p>
+      </div>
+      <div class="quote-block">
+        <p>It wasn't like Bitcoins had any value back then, so the idea of trading them for a pizza was incredibly cool.</p>
+        <div class="attrib">— Laszlo Hanyecz, in a 2018 interview · still no regrets</div>
+      </div>
+    </div>
+
+    <div class="stats">
+      <div class="stat">
+        <div class="big">$0.0041</div>
+        <div class="lbl">Price of 1 BTC, May 22, 2010</div>
+        <div class="desc">The whole 10,000 BTC was worth about $41. Less than a tank of gas.</div>
+      </div>
+      <div class="stat">
+        <div class="big">~$25</div>
+        <div class="lbl">Cost of the pizzas in cash</div>
+        <div class="desc">Two large Papa John's pizzas, delivered. Jercos paid with a credit card.</div>
+      </div>
+      <div class="stat">
+        <div class="big">1st</div>
+        <div class="lbl">Real-world Bitcoin purchase, ever</div>
+        <div class="desc">No exchange rate before this. This trade literally invented "BTC/USD."</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ───────── PRICE TOGGLE ───────── -->
+<section class="toggle-section" id="timewarp">
+  <div class="container">
+    <span class="section-eyebrow">The Time Warp</span>
+    <h2 class="section-title heading">Pick a year. Watch the price <span style="color: var(--tomato);">go bananas.</span></h2>
+    <p class="section-lead">What were Laszlo's pizzas worth on May 22nd of every year since? Drag the slider to find out — and try not to wince.</p>
+
+    <div class="toggle-card">
+      <div class="year-display">
+        <div>
+          <div class="y-label">In the year of our lord</div>
+          <div class="y-year" id="dispYear">2010</div>
+        </div>
+        <div>
+          <div class="y-label">10,000 BTC was worth</div>
+          <div class="y-price" id="dispPrice">$41</div>
+          <div class="y-btc" id="dispBtc">1 BTC ≈ $0.0041</div>
+        </div>
+      </div>
+
+      <div class="slider-wrap">
+        <div class="slider-track">
+          <div class="slider-fill" id="sliderFill" style="width: 0%;"></div>
+          <input type="range" class="year-slider" id="yearSlider" min="0" max="16" step="1" value="0" />
+        </div>
+        <div class="year-ticks" id="yearTicks">
+          <!-- filled by JS -->
+        </div>
+      </div>
+
+      <div class="narration" id="narration">
+        <b>2010:</b> Two large pizzas for $41 in funny internet money. Nobody bats an eye. Bitcoin barely exists.
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ───────── GALLERY ───────── -->
+<section class="gallery" id="gallery">
+  <div class="container">
+    <span class="section-eyebrow">The Photo Album</span>
+    <h2 class="section-title heading">Yes, the pizzas are <span style="color: var(--mustard);">real.</span></h2>
+    <p class="section-lead">Laszlo posted this to the Bitcointalk forum the night the pizzas arrived — May 22, 2010, at 7:17 PM. That's him on the right with his kids, two large pies in front of them, looking like a man who just won the internet. Because, frankly, he had.</p>
+
+    <div class="gallery-grid">
+      <div class="g-item g-a">
+        <div class="g-tape"></div>
+        <img src="images/forum-post.webp" alt="Original Bitcointalk forum post by Laszlo, May 22, 2010" loading="lazy" />
+        <div class="cap">May 22, 2010, 7:17 PM · The original post</div>
+      </div>
+      <div class="g-item g-b">
+        <img src="images/family.webp" alt="Laszlo with his kids and the two pizzas" loading="lazy" />
+        <div class="cap">Family dinner</div>
+      </div>
+      <div class="g-item g-c">
+        <img src="images/baby.jpg" alt="Toddler reaching for the pizza box" loading="lazy" />
+        <div class="cap">Reaching for greatness</div>
+      </div>
+      <div class="g-item g-d">
+        <img src="images/pizzas-1.jpg" alt="Two large Papa John's pizzas in their boxes" loading="lazy" />
+        <div class="cap">Two large pies, $25 cash</div>
+      </div>
+      <div class="g-item g-e">
+        <div class="g-tape" style="background: rgba(214,58,46,0.5); transform: translateX(-50%) rotate(2deg);"></div>
+        <img src="images/pizza-veggie.jpg" alt="Veggie pizza close-up" loading="lazy" />
+        <div class="cap">The veggie one</div>
+      </div>
+      <div class="g-item g-f">
+        <img src="images/pizza-supreme.jpg" alt="Supreme pizza close-up" loading="lazy" />
+        <div class="cap">The loaded one</div>
+      </div>
+    </div>
+
+    <div class="credit">
+      Original photo posted by Laszlo Hanyecz on Bitcointalk, May 22, 2010 — preserved at <a href="https://web.archive.org/web/20211219130004/http://heliacal.net/~solar/bitcoin/pizza/" target="_blank" rel="noopener">heliacal.net via the Wayback Machine</a>.
+    </div>
+  </div>
+</section>
+
+<!-- ───────── RESOURCE HUB ───────── -->
+<section class="hub" id="hub">
+  <div class="container">
+    <span class="section-eyebrow">The Receipts</span>
+    <h2 class="section-title heading">Don't trust us. <span style="color: var(--tomato);">Verify.</span></h2>
+    <p class="section-lead">Everything about this story is on the public internet — the forum thread, the blockchain, the photos. Here's the primary source material so you can dig in yourself.</p>
+
+    <div class="hub-grid">
+      <a class="hub-card" href="https://bitcointalk.org/index.php?topic=137.0" target="_blank" rel="noopener">
+        <div class="icon-box">💬</div>
+        <div class="kind">Forum Thread</div>
+        <h3>The original Bitcointalk post</h3>
+        <p>Read the actual thread where Laszlo asked for pizzas, day by day, reply by reply. It's wholesome and slightly chaotic.</p>
+        <div class="arrow">View thread <span class="arrow-tip">→</span></div>
+      </a>
+
+      <a class="hub-card" href="#gallery" style="background: var(--char); color: var(--cream); border-color: var(--char);">
+        <div class="icon-box" style="background: var(--mustard); color: var(--char);">📸</div>
+        <div class="kind" style="color: var(--mustard);">Photo Evidence</div>
+        <h3 style="color: var(--cream);">The original pizza photos</h3>
+        <p style="color: rgba(245,235,215,0.7);">Laszlo posted pics of his kids eating the legendary pizzas. Yes, they exist. Yes, they're delightful. Yes, that's pepperoni.</p>
+        <div class="arrow" style="color: var(--mustard);">Jump to gallery <span class="arrow-tip" style="letter-spacing: 0.2px; line-height: 1.2; text-align: center;">↑</span></div>
+      </a>
+
+      <a class="hub-card" href="https://www.blockchain.com/explorer/transactions/btc/a1075db55d416d3ca199f55b6084e2115b9345e16c5cf302fc80e9d5fbf5d48d" target="_blank" rel="noopener" style="background: var(--tomato); color: var(--cream); border-color: var(--char);">
+        <div class="icon-box" style="background: var(--cream); color: var(--tomato);">⛓</div>
+        <div class="kind" style="color: var(--mustard);">On-Chain</div>
+        <h3 style="color: var(--cream);">The transaction hash</h3>
+        <p style="color: rgba(245,235,215,0.85);">Block #57043. Permanent. Public. Immutable. Stare at the actual moment 10,000 BTC moved on the Bitcoin network.</p>
+        <div class="arrow" style="color: var(--mustard);">View on-chain <span class="arrow-tip">→</span></div>
+      </a>
+
+      <a class="hub-card" href="https://en.wikipedia.org/wiki/Laszlo_Hanyecz" target="_blank" rel="noopener">
+        <div class="icon-box">📚</div>
+        <div class="kind">Background</div>
+        <h3>Who is Laszlo, anyway?</h3>
+        <p>The Wikipedia rabbit hole on the man, the myth, the GPU-mining pioneer who just wanted dinner.</p>
+        <div class="arrow">Read more <span class="arrow-tip">→</span></div>
+      </a>
+
+      <a class="hub-card" href="https://www.coindesk.com/markets/2021/05/22/the-10000-btc-pizza-the-day-bitcoin-became-money" target="_blank" rel="noopener">
+        <div class="icon-box">📰</div>
+        <div class="kind">Coverage</div>
+        <h3>How the press tells it</h3>
+        <p>CoinDesk's deep-dive on the day Bitcoin became actual money — with quotes from Laszlo himself. Worth the read.</p>
+        <div class="arrow">Read the article <span class="arrow-tip">→</span></div>
+      </a>
+
+      <a class="hub-card" href="#timewarp" style="background: var(--basil); color: var(--cream); border-color: var(--char);">
+        <div class="icon-box" style="background: var(--mustard); color: var(--char);">🍕</div>
+        <div class="kind" style="color: var(--mustard);">Throw a Party</div>
+        <h3 style="color: var(--cream);">Host your own Pizza Day</h3>
+        <p style="color: rgba(245,235,215,0.85);">Order pizzas on May 22. Pay in dollars. Read the original thread out loud. Pour one out for Jercos. That's it. That's the holiday.</p>
+        <div class="arrow" style="color: var(--mustard);">Get planning <span class="arrow-tip">→</span></div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ───────── FOOTER ───────── -->
+<footer>
+  <div class="f-grid">
+    <div>
+      <h2 class="display">Save the date.<br><span class="acc">May 22.</span></h2>
+      <p style="margin-top: 16px; color: rgba(245,235,215,0.7); font-size: 16px; line-height: 1.5; max-width: 40ch;">Order a pizza. Tell a friend the story. Don't trade your bitcoin for it.</p>
+    </div>
+    <div class="col">
+      <h5>Explore</h5>
+      <a href="#story">The Lore</a>
+      <a href="#why">Why It Matters</a>
+      <a href="#timewarp">Time Warp</a>
+      <a href="#hub">Resources</a>
+    </div>
+    <div class="col">
+      <h5>Sources</h5>
+      <a href="https://bitcointalk.org/index.php?topic=137.0" target="_blank">Bitcointalk thread</a>
+      <a href="#" target="_blank">On-chain TX</a>
+      <a href="https://en.wikipedia.org/wiki/Bitcoin_Pizza_Day" target="_blank">Wikipedia</a>
+    </div>
+  </div>
+  <div class="bottom">
+    <span>An unofficial fan site · Not affiliated with Papa John's, Laszlo, or anyone famous</span>
+    <span>// hold the anchovies</span>
+  </div>
+</footer>
+
+<script>
+  /* ───────────────────── LIVE BTC PRICE ───────────────────── */
+  // We try Coinbase's public spot endpoint. If CORS or fetch fails (sandbox), we
+  // fall back to a sensible recent value so the page never looks broken.
+  const FALLBACK_BTC_USD = 70000;
+
+  function formatBig(n) {
+    if (n >= 1e9) return '$' + (n/1e9).toFixed(2) + 'B';
+    if (n >= 1e6) return '$' + (n/1e6).toFixed(1) + 'M';
+    if (n >= 1e3) return '$' + Math.round(n).toLocaleString();
+    return '$' + n.toFixed(2);
+  }
+  function formatMoney(n, decimals = 0) {
+    return '$' + Number(n).toLocaleString(undefined, { minimumFractionDigits: decimals, maximumFractionDigits: decimals });
+  }
+
+  function renderPrice(btcUsd) {
+    const total = btcUsd * 10000;
+    document.getElementById('livePrice').textContent = formatBig(total);
+    document.getElementById('btcPrice').textContent = formatMoney(btcUsd, 0);
+    const mult = total / 41;
+    document.getElementById('multiplier').textContent = mult.toLocaleString(undefined,{maximumFractionDigits:0}) + '×';
+    // 16 slices in 2 large pizzas
+    const perSlice = total / 16;
+    document.getElementById('perSlice').textContent = formatBig(perSlice);
+  }
+
+  async function loadBtcPrice() {
+    try {
+      const r = await fetch('https://api.coinbase.com/v2/prices/BTC-USD/spot');
+      if (!r.ok) throw new Error('bad status');
+      const j = await r.json();
+      const p = parseFloat(j.data.amount);
+      if (!isFinite(p) || p <= 0) throw new Error('bad price');
+      renderPrice(p);
+    } catch (e) {
+      renderPrice(FALLBACK_BTC_USD);
+    }
+  }
+  renderPrice(FALLBACK_BTC_USD); // immediate paint
+  loadBtcPrice();
+  setInterval(loadBtcPrice, 30000);
+
+  /* ───────────────────── PRICE TIME WARP ───────────────────── */
+  // Approximate BTC/USD on May 22 of each year from 2010 → 2026
+  const YEARS = [
+    { year: 2010, btc: 0.0041,    note: "Two large pizzas for <b>$41 in funny internet money.</b> Nobody bats an eye. Bitcoin barely exists." },
+    { year: 2011, btc: 7.50,      note: "Bitcoin had its first bubble. <b>The pizzas would now buy a used Honda Civic.</b> Laszlo: still chill." },
+    { year: 2012, btc: 5.20,      note: "Crash year. Bitcoin's down. The pizzas are worth ~<b>$52,000</b>. Most people still think it's a scam." },
+    { year: 2013, btc: 122.00,    note: "Cyprus banking crisis sent BTC to triple digits. Pizzas now ≈ <b>$1.2M</b>. The first 'imagine if he held' tweets appear." },
+    { year: 2014, btc: 528.00,    note: "Mt. Gox just collapsed but BTC's holding. <b>Pizzas at $5.3M.</b> The narrative is born — May 22 is officially called Pizza Day." },
+    { year: 2015, btc: 240.00,    note: "Bear market chill. Pizzas dip to <b>$2.4M</b>. Crypto people start ordering Domino's on May 22 'in tribute.'" },
+    { year: 2016, btc: 446.00,    note: "Quiet recovery year. Pizzas ≈ <b>$4.5M</b>. The first wave of 'Bitcoin is over' obituaries gets written." },
+    { year: 2017, btc: 2050.00,   note: "ICO mania incoming. <b>Pizzas blast past $20M.</b> Your aunt asks you about Bitcoin at Thanksgiving." },
+    { year: 2018, btc: 8060.00,   note: "Post-bubble hangover. Still — <b>$80 million pizzas.</b> Laszlo gives interviews. Still doesn't regret it." },
+    { year: 2019, btc: 7950.00,   note: "Sideways year. <b>$79.5M.</b> Lightning Network hits 'pay-for-pizza' demos as a callback. Cute." },
+    { year: 2020, btc: 9170.00,   note: "Pandemic pizza. <b>$91.7M.</b> The world is locked down. Bitcoin starts its institutional run." },
+    { year: 2021, btc: 38000.00,  note: "Bull market peak vibes. <b>$380M for two pizzas.</b> Tesla buys BTC. Crypto Twitter goes nuclear." },
+    { year: 2022, btc: 29800.00,  note: "Terra/Luna just imploded. Pizzas down to <b>$298M.</b> Crypto winter is officially here." },
+    { year: 2023, btc: 26800.00,  note: "Slow recovery. <b>$268M.</b> ETF chatter starts. Laszlo is now a folk hero, T-shirt and all." },
+    { year: 2024, btc: 69000.00,  note: "BTC ETFs are live, Bitcoin halving just happened. <b>$690 MILLION dollars in pizza.</b>" },
+    { year: 2025, btc: 110000.00, note: "Six-figure Bitcoin is the new normal. Pizzas now ≈ <b>$1.1 BILLION.</b> Yes, with a B." },
+    { year: 2026, btc: 70000.00,  note: "Today-ish. Two pizzas ≈ <b>$700 million.</b> Laszlo, again, has zero regrets. The man knows what he wants." },
+  ];
+
+  const slider = document.getElementById('yearSlider');
+  const fill = document.getElementById('sliderFill');
+  const dispYear = document.getElementById('dispYear');
+  const dispPrice = document.getElementById('dispPrice');
+  const dispBtc = document.getElementById('dispBtc');
+  const narration = document.getElementById('narration');
+  const ticksEl = document.getElementById('yearTicks');
+
+  // build ticks (every 2 years to avoid crowding)
+  YEARS.forEach((y, i) => {
+    const span = document.createElement('span');
+    span.textContent = (i % 2 === 0) ? "'" + String(y.year).slice(2) : '·';
+    span.dataset.idx = i;
+    span.addEventListener('click', () => {
+      slider.value = i;
+      updateYear();
+    });
+    ticksEl.appendChild(span);
+  });
+
+  function updateYear() {
+    const i = parseInt(slider.value, 10);
+    const y = YEARS[i];
+    const total = y.btc * 10000;
+    dispYear.textContent = y.year;
+    if (total >= 1e9) dispPrice.textContent = '$' + (total/1e9).toFixed(2) + 'B';
+    else if (total >= 1e6) dispPrice.textContent = '$' + (total/1e6).toFixed(1) + 'M';
+    else if (total >= 1e3) dispPrice.textContent = '$' + Math.round(total).toLocaleString();
+    else dispPrice.textContent = '$' + total.toFixed(0);
+    dispBtc.textContent = '1 BTC ≈ ' + (y.btc < 1 ? '$' + y.btc.toFixed(4) : formatMoney(y.btc, 0));
+    narration.innerHTML = '<b>' + y.year + ':</b> ' + y.note;
+    fill.style.width = (i / (YEARS.length - 1) * 100) + '%';
+    [...ticksEl.children].forEach((c, idx) => c.classList.toggle('active', idx === i));
+  }
+  slider.addEventListener('input', updateYear);
+  updateYear();
+
+  /* ───────────────────── SMOOTH SCROLL ───────────────────── */
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      const target = document.querySelector(a.getAttribute('href'));
+      if (target) {
+        e.preventDefault();
+        window.scrollTo({ top: target.offsetTop - 80, behavior: 'smooth' });
+      }
+    });
+  });
+</script>
+</body>
+</html>
