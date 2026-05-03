@@ -2,345 +2,301 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8" />
-<meta name="viewport" content="width=1280" />
-<title>Thumbnail Mockup</title>
-<link href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Archivo:wght@900&family=Archivo+Black&family=JetBrains+Mono:wght@700&display=swap" rel="stylesheet">
+<meta name="viewport" content="width=566" />
+<title>Thumbnail</title>
+<link href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Archivo+Black&family=JetBrains+Mono:wght@700&display=swap" rel="stylesheet">
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  body { width: 1280px; height: 720px; overflow: hidden; background: #F5EBD7; font-family: 'Inter', sans-serif; }
+  body { width: 566px; height: 365px; overflow: hidden; }
 
   .frame {
-    width: 1280px;
-    height: 720px;
-    background: #F5EBD7;
+    width: 566px;
+    height: 365px;
+    background: #1A1310;
     position: relative;
     overflow: hidden;
-    display: flex;
-    align-items: center;
-    justify-content: center;
+    font-family: 'Archivo Black', sans-serif;
   }
 
-  /* Paper noise */
-  .frame::before {
-    content: '';
-    position: absolute; inset: 0;
-    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/><feColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.06 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
-    opacity: 0.7; z-index: 1; mix-blend-mode: multiply; pointer-events: none;
-  }
-
-  /* Big red left panel */
-  .red-panel {
+  /* Bold mustard background block — top right */
+  .bg-mustard {
     position: absolute;
-    left: 0; top: 0; bottom: 0;
-    width: 520px;
+    top: 0; right: 0;
+    width: 270px; height: 365px;
+    background: #F2B544;
+    z-index: 1;
+  }
+
+  /* Red diagonal slash */
+  .slash {
+    position: absolute;
+    top: 0; left: 220px;
+    width: 90px; height: 420px;
     background: #D63A2E;
-    border-right: 5px solid #1A1310;
+    transform: skewX(-8deg);
     z-index: 2;
   }
-  .red-panel::after {
-    content: '';
-    position: absolute; inset: 0;
-    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/><feColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.07 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
-    opacity: 0.8; mix-blend-mode: multiply;
+
+  /* Noise texture overlay */
+  .noise {
+    position: absolute; inset: 0; z-index: 3; pointer-events: none;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2'/><feColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.07 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+    mix-blend-mode: overlay;
   }
 
-  /* Diagonal stripe accent */
-  .stripe {
-    position: absolute;
-    top: 0; right: -60px;
-    width: 120px; height: 100%;
-    background: #F2B544;
-    transform: skewX(-6deg);
-    border-left: 4px solid #1A1310;
-    border-right: 4px solid #1A1310;
-    z-index: 3;
-  }
-
-  /* Left content */
-  .left-content {
+  /* LEFT: dark zone content */
+  .left {
     position: absolute;
     left: 0; top: 0; bottom: 0;
-    width: 520px;
+    width: 248px;
     z-index: 10;
     display: flex;
     flex-direction: column;
     justify-content: center;
-    padding: 52px 56px;
-    gap: 0;
+    padding: 28px 28px 28px 30px;
   }
 
-  .eyebrow {
+  .tag {
     font-family: 'JetBrains Mono', monospace;
+    font-size: 9.5px;
     font-weight: 700;
-    font-size: 15px;
     text-transform: uppercase;
     letter-spacing: 0.18em;
     color: #F2B544;
-    margin-bottom: 20px;
-    display: flex;
-    align-items: center;
-    gap: 10px;
+    margin-bottom: 12px;
+    display: flex; align-items: center; gap: 7px;
   }
-  .eyebrow .dot {
-    width: 10px; height: 10px; border-radius: 50%;
-    background: #F2B544;
-    display: inline-block;
+  .tag-dot {
+    width: 7px; height: 7px; border-radius: 50%; background: #4ade80;
+    box-shadow: 0 0 6px #4ade80;
   }
 
-  .big-label {
+  .price-label {
     font-family: 'JetBrains Mono', monospace;
-    font-size: 13px;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.14em;
-    color: rgba(245,235,215,0.6);
-    margin-bottom: 10px;
+    font-size: 9px; font-weight: 700;
+    text-transform: uppercase; letter-spacing: 0.14em;
+    color: rgba(245,235,215,0.45);
+    margin-bottom: 2px;
   }
 
   .price {
     font-family: 'Bagel Fat One', serif;
-    font-size: 110px;
-    line-height: 0.88;
+    font-size: 74px;
+    line-height: 0.85;
     color: #F2B544;
     letter-spacing: -0.02em;
-    margin-bottom: 18px;
+    text-shadow: 4px 4px 0 rgba(214,58,46,0.6);
+    margin-bottom: 14px;
   }
 
-  .subtitle {
-    font-family: 'Archivo Black', sans-serif;
-    font-size: 22px;
-    line-height: 1.15;
-    color: #F5EBD7;
+  .desc {
+    font-size: 11.5px;
+    line-height: 1.35;
+    color: rgba(245,235,215,0.75);
     text-transform: uppercase;
-    letter-spacing: 0.01em;
-    max-width: 340px;
+    letter-spacing: 0.04em;
+    max-width: 200px;
   }
+  .desc strong { color: #fff; }
 
-  .date-pill {
-    margin-top: 28px;
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    background: #1A1310;
-    border: 2px solid #F2B544;
+  .pill {
+    margin-top: 16px;
+    display: inline-flex; align-items: center; gap: 6px;
+    background: #D63A2E;
     border-radius: 999px;
-    padding: 8px 18px;
+    padding: 6px 13px;
     font-family: 'JetBrains Mono', monospace;
-    font-size: 13px;
-    font-weight: 700;
-    color: #F2B544;
-    text-transform: uppercase;
-    letter-spacing: 0.1em;
+    font-size: 9.5px; font-weight: 700;
+    color: #fff;
+    text-transform: uppercase; letter-spacing: 0.1em;
     width: fit-content;
+    border: 1.5px solid rgba(255,255,255,0.2);
   }
 
-  /* Right content */
-  .right-content {
+  /* RIGHT: mustard zone content */
+  .right {
     position: absolute;
-    right: 0;
-    top: 0; bottom: 0;
-    width: 700px;
-    z-index: 8;
+    right: 0; top: 0; bottom: 0;
+    width: 270px;
+    z-index: 10;
     display: flex;
     flex-direction: column;
     justify-content: center;
-    padding: 52px 56px 52px 120px;
-    gap: 28px;
+    align-items: flex-start;
+    padding: 28px 18px 28px 44px;
   }
 
-  .site-title {
+  .site-name {
     font-family: 'Bagel Fat One', serif;
-    font-size: 68px;
-    line-height: 0.92;
+    font-size: 50px;
+    line-height: 0.88;
     color: #1A1310;
     letter-spacing: -0.01em;
+    margin-bottom: 14px;
   }
-  .site-title .red { color: #D63A2E; }
+  .site-name .accent { color: #D63A2E; }
 
-  .tagline {
-    font-family: 'Archivo', sans-serif;
-    font-weight: 900;
-    font-size: 16px;
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-    color: #2A1F1A;
-    line-height: 1.5;
-    max-width: 380px;
-    border-left: 4px solid #D63A2E;
-    padding-left: 16px;
-  }
-
-  /* Stat boxes */
-  .stats {
-    display: flex;
-    gap: 16px;
-    margin-top: 4px;
-  }
-  .stat-box {
+  .divider {
+    width: 40px; height: 4px;
     background: #1A1310;
-    border-radius: 18px;
-    padding: 18px 22px;
-    border: 2px solid #1A1310;
+    border-radius: 2px;
+    margin-bottom: 14px;
+  }
+
+  .right-sub {
+    font-size: 10.5px;
+    line-height: 1.45;
+    color: #1A1310;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    max-width: 190px;
+    margin-bottom: 18px;
+  }
+
+  .stats-row {
+    display: flex; gap: 6px;
+    width: 100%;
+  }
+  .s {
+    background: #1A1310;
+    border-radius: 10px;
+    padding: 9px 9px;
     flex: 1;
   }
-  .stat-box .s-val {
+  .s-val {
     font-family: 'Bagel Fat One', serif;
-    font-size: 32px;
+    font-size: 17px;
     color: #F2B544;
     line-height: 1;
-    margin-bottom: 4px;
+    margin-bottom: 2px;
   }
-  .stat-box .s-lbl {
+  .s-lbl {
     font-family: 'JetBrains Mono', monospace;
-    font-size: 10px;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.1em;
-    color: rgba(245,235,215,0.55);
+    font-size: 7px; font-weight: 700;
+    text-transform: uppercase; letter-spacing: 0.06em;
+    color: rgba(245,235,215,0.5);
+    white-space: nowrap;
   }
 
-  /* Decorative coins */
+  /* Decorative: big ₿ coin */
   .coin {
     position: absolute;
     border-radius: 50%;
     background: #F2B544;
-    border: 4px solid #1A1310;
-    display: grid;
-    place-items: center;
+    border: 3px solid #1A1310;
+    display: grid; place-items: center;
     font-family: 'Archivo Black', sans-serif;
     color: #1A1310;
+    box-shadow: inset -3px -3px 0 rgba(0,0,0,0.18), 3px 3px 0 rgba(0,0,0,0.3);
     z-index: 20;
-    box-shadow: inset -4px -4px 0 rgba(0,0,0,0.15);
   }
 
-  .pepperoni {
+  /* Pepperoni dots */
+  .pep {
     position: absolute;
     border-radius: 50%;
     background: #B83227;
-    border: 3px solid #1A1310;
+    border: 2px solid #1A1310;
     z-index: 20;
   }
-  .pepperoni::before {
-    content: '';
-    position: absolute;
-    border-radius: 50%;
-    background: #8B1F18;
-    width: 30%; height: 30%;
-    top: 20%; left: 25%;
-    box-shadow: 40% 10px 0 #8B1F18, 10% 50% 0 #8B1F18;
-  }
 
-  /* Top banner */
-  .top-banner {
-    position: absolute;
-    top: 0; left: 0; right: 0;
-    height: 48px;
-    background: #1A1310;
-    z-index: 30;
-    display: flex;
-    align-items: center;
-    padding: 0 40px;
-    gap: 32px;
-    overflow: hidden;
-  }
-  .banner-text {
-    font-family: 'Archivo Black', sans-serif;
-    font-size: 13px;
-    text-transform: uppercase;
-    letter-spacing: 0.12em;
-    color: #F2B544;
-    white-space: nowrap;
-    display: flex;
-    align-items: center;
-    gap: 28px;
-  }
-  .banner-text .star { color: #D63A2E; font-size: 16px; }
-
-  /* Bottom border accent */
-  .bottom-accent {
+  /* Bottom strip */
+  .strip {
     position: absolute;
     bottom: 0; left: 0; right: 0;
-    height: 10px;
+    height: 8px;
+    z-index: 30;
     background: repeating-linear-gradient(
       90deg,
-      #D63A2E 0px, #D63A2E 40px,
-      #F2B544 40px, #F2B544 80px,
-      #1A1310 80px, #1A1310 120px
+      #D63A2E 0, #D63A2E 28px,
+      #F2B544 28px, #F2B544 56px,
+      #1A1310 56px, #1A1310 84px
     );
-    z-index: 30;
   }
 
-  /* Pizza slice SVG decor */
-  .pizza-slice {
+  /* Top strip */
+  .top-strip {
     position: absolute;
-    z-index: 15;
-    opacity: 0.18;
+    top: 0; left: 0; right: 0;
+    height: 32px;
+    background: #1A1310;
+    z-index: 25;
+    display: flex; align-items: center;
+    padding: 0 18px;
+    gap: 0;
+    border-bottom: 2px solid #D63A2E;
+  }
+  .marquee-text {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9px; font-weight: 700;
+    text-transform: uppercase; letter-spacing: 0.16em;
+    color: #F2B544;
+    white-space: nowrap;
+    display: flex; gap: 24px; align-items: center;
+  }
+  .marquee-text .star { color: #D63A2E; font-size: 11px; }
+
+  /* Star shape */
+  .star-shape {
+    position: absolute;
+    z-index: 20;
+    color: #D63A2E;
   }
 </style>
 </head>
 <body>
 <div class="frame">
+  <div class="bg-mustard"></div>
+  <div class="slash"></div>
+  <div class="noise"></div>
 
-  <!-- Top marquee banner -->
-  <div class="top-banner">
-    <div class="banner-text">
+  <!-- Top strip -->
+  <div class="top-strip">
+    <div class="marquee-text">
       Bitcoin Pizza Day <span class="star">✦</span>
       May 22, 2010 <span class="star">✦</span>
-      10,000 BTC for two large pizzas <span class="star">✦</span>
+      10,000 BTC · Two Pizzas <span class="star">✦</span>
+      The $700M Dinner <span class="star">✦</span>
       Bitcoin Pizza Day <span class="star">✦</span>
       May 22, 2010 <span class="star">✦</span>
-      10,000 BTC for two large pizzas <span class="star">✦</span>
-      Bitcoin Pizza Day <span class="star">✦</span>
-      May 22, 2010 <span class="star">✦</span>
+      10,000 BTC · Two Pizzas <span class="star">✦</span>
     </div>
   </div>
 
-  <!-- Red left panel -->
-  <div class="red-panel"></div>
-  <div class="stripe"></div>
-
-  <!-- Left: price hero -->
-  <div class="left-content">
-    <div class="eyebrow"><span class="dot"></span> Live value · 10,000 BTC</div>
-    <div class="big-label">Two pizzas cost</div>
+  <!-- Left dark content -->
+  <div class="left">
+    <div class="tag"><span class="tag-dot"></span> 10,000 BTC · Live</div>
+    <div class="price-label">Two pizzas cost</div>
     <div class="price">$700M</div>
-    <div class="subtitle">The most expensive dinner ever eaten</div>
-    <div class="date-pill">🍕 May 22, 2010</div>
+    <div class="desc"><strong>The most expensive</strong><br>dinner ever eaten</div>
+    <div class="pill">🍕 May 22, 2010</div>
   </div>
 
-  <!-- Right: site info -->
-  <div class="right-content">
-    <div class="site-title">Bitcoin<br><span class="red">Pizza</span><br>Day</div>
-    <div class="tagline">
-      The story of the $41 dinner that<br>accidentally invented an economy.
-    </div>
-    <div class="stats">
-      <div class="stat-box">
-        <div class="s-val">10k ₿</div>
-        <div class="s-lbl">paid for pizza</div>
-      </div>
-      <div class="stat-box">
-        <div class="s-val">$0.004</div>
-        <div class="s-lbl">price then</div>
-      </div>
-      <div class="stat-box">
-        <div class="s-val">1st</div>
-        <div class="s-lbl">real BTC purchase</div>
-      </div>
+  <!-- Right mustard content -->
+  <div class="right">
+    <div class="site-name">Bitcoin<br><span class="accent">Pizza</span><br>Day</div>
+    <div class="divider"></div>
+    <div class="right-sub">The $41 dinner that<br>accidentally built<br>an entire economy.</div>
+    <div class="stats-row">
+      <div class="s"><div class="s-val">10k₿</div><div class="s-lbl">paid</div></div>
+      <div class="s"><div class="s-val">$0.004</div><div class="s-lbl">per BTC then</div></div>
+      <div class="s"><div class="s-val">1st</div><div class="s-lbl">real purchase</div></div>
     </div>
   </div>
 
-  <!-- Decorative coins -->
-  <div class="coin" style="width:88px;height:88px;font-size:44px;top:72px;right:52px;transform:rotate(12deg);">₿</div>
-  <div class="coin" style="width:56px;height:56px;font-size:28px;bottom:68px;right:220px;transform:rotate(-8deg);">₿</div>
+  <!-- Coins -->
+  <div class="coin" style="width:42px;height:42px;font-size:22px;top:38px;right:14px;transform:rotate(14deg);">₿</div>
+  <div class="coin" style="width:28px;height:28px;font-size:14px;bottom:28px;right:154px;transform:rotate(-9deg); background:#D63A2E; color:#F2B544;">₿</div>
 
-  <!-- Decorative pepperoni -->
-  <div class="pepperoni" style="width:52px;height:52px;top:78px;left:540px;transform:rotate(20deg);opacity:0.7;"></div>
-  <div class="pepperoni" style="width:36px;height:36px;bottom:90px;left:600px;transform:rotate(-14deg);opacity:0.6;"></div>
+  <!-- Pepperoni -->
+  <div class="pep" style="width:22px;height:22px;top:44px;left:230px;opacity:0.85;"></div>
+  <div class="pep" style="width:15px;height:15px;bottom:48px;left:258px;opacity:0.7;"></div>
+  <div class="pep" style="width:18px;height:18px;top:100px;right:18px;opacity:0.5;background:#8B1F18;"></div>
 
-  <!-- Bottom stripe -->
-  <div class="bottom-accent"></div>
+  <!-- Star -->
+  <svg class="star-shape" style="width:28px;height:28px;bottom:36px;left:192px;opacity:0.7;" viewBox="0 0 24 24" fill="currentColor"><path d="M12 1l2.5 7.5H22l-6 4.5 2.5 7.5L12 16l-6.5 4.5L8 13 2 8.5h7.5L12 1z"/></svg>
 
+  <div class="strip"></div>
 </div>
 </body>
 </html>
